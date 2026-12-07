@@ -3,6 +3,17 @@
 This file gets automatically updated in ZEN-creator's continuous integration 
 procedures. Do not edit the file manually.
 
+## [v3.1.1] - 2026-12-07 
+
+### Bug Fixes 🐛
+- Store the DOI of a `MetaData` source without its prefix. A field validator strips a leading `https://doi.org/`, `http://dx.doi.org/` or `doi:` (case-insensitive) and surrounding whitespace, so a DOI written as a link is cited as `https://doi.org/<doi>` and not with a doubled prefix. [[🔀 PR #75](https://github.com/ZEN-universe/ZEN-creator/pull/75) @jacob-mannhardt]
+
+### Documentation Changes 📝
+- Describe the accepted DOI forms in the `MetaData` docstring. [[🔀 PR #75](https://github.com/ZEN-universe/ZEN-creator/pull/75) @jacob-mannhardt]
+
+### Maintenance Tasks 🧹
+- Add a unit test that checks that the bare, link, `dx.doi.org`, `doi:` and upper-case forms are all stored as the bare DOI and cited as one doi.org link. [[🔀 PR #75](https://github.com/ZEN-universe/ZEN-creator/pull/75) @jacob-mannhardt]
+
 ## [v3.1.0] - 2026-11-23 
 
 ### New Features ✨
