@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import re
 from typing import Any, Dict, Optional, Union
 
 from pydantic import ConfigDict, PrivateAttr, field_validator, model_validator
@@ -25,6 +26,10 @@ class MetaData(Subscriptable):
         url: Web URL pointing to the dataset or publication. A url or a doi
             is required.
         doi: Digital Object Identifier (DOI) for persistent citation.
+            Write it as a link (``https://doi.org/10.1234/example``) so it can be
+            clicked in the source; it is stored as the bare DOI
+            (``10.1234/example``). Bare, ``doi:`` and ``dx.doi.org`` forms are
+            accepted too.
     """
 
     model_config = ConfigDict(strict=True)
@@ -37,6 +42,15 @@ class MetaData(Subscriptable):
     url: Optional[str] = None
     doi: Optional[str] = None
     note: Optional[str] = None
+
+    @field_validator("doi")
+    @classmethod
+    def _strip_doi_prefix(cls, value: Optional[str]) -> Optional[str]:
+        """Store the bare DOI, whether given as link, ``doi:`` or bare."""
+        if value is None:
+            return None
+        prefix = r"^(https?://(dx\.)?doi\.org/|doi:)"
+        return re.sub(prefix, "", value.strip(), flags=re.IGNORECASE)
 
     @model_validator(mode="after")
     def _require_url_or_doi(self) -> MetaData:
