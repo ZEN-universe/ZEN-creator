@@ -34,6 +34,7 @@ from .utils.config import (
     TransportTechnologyConfig,
 )
 from .utils.scenario import Scenario, ValueList
+from .utils.source_tree import source_tree
 from .utils.structure import model_structure
 
 logging.getLogger(__name__).addHandler(logging.NullHandler())
@@ -41,6 +42,7 @@ logging.getLogger(__name__).addHandler(logging.NullHandler())
 __all__ = [
     "Model",
     "model_structure",
+    "source_tree",
     "Config",
     "compare_trees",
     "Sector",

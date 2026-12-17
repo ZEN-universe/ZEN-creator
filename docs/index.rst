@@ -49,6 +49,7 @@ Documentation
    files/api/settings
    files/api/scenario
    files/api/compare_trees
+   files/api/source_tree
 
 .. toctree::
    :maxdepth: 1
