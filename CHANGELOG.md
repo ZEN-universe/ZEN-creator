@@ -3,6 +3,17 @@
 This file gets automatically updated in ZEN-creator's continuous integration 
 procedures. Do not edit the file manually.
 
+## [v3.2.0] - 2026-12-17 
+
+### New Features ✨
+- Add `source_tree(package, repository, commit, raw_data)`, which returns the elements of a package with the datasets, dataset collections and functions their attributes use, read from the code without loading any data. Each attribute lists what it uses with the methods called and the conditions of the call, each collection the datasets it loads and the keys of `self.data` that its methods read, and each dataset its citation, its raw files and whether it downloads data. [[🔀 PR #77](https://github.com/ZEN-universe/ZEN-creator/pull/77) @jacob-mannhardt]
+
+### Documentation Changes 📝
+- Add the `source_tree` page to the API reference. [[🔀 PR #77](https://github.com/ZEN-universe/ZEN-creator/pull/77) @jacob-mannhardt]
+
+### Maintenance Tasks 🧹
+- Add unit tests for the facts read from a function (conditions after an early return, else branches, negated comparisons, data keys read by subscript, `get`, `cast` and `mark_used`, run-time keys, package functions) and for the tree of a small package written to a temporary folder. [[🔀 PR #77](https://github.com/ZEN-universe/ZEN-creator/pull/77) @jacob-mannhardt]
+
 ## [v3.1.1] - 2026-12-07 
 
 ### Bug Fixes 🐛
